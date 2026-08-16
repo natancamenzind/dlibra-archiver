@@ -1,0 +1,36 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# Tests / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.mypy_cache/
+.ruff_cache/
+
+# Runtime output
+archiver.db
+files/
+
+# Local tooling / editor
+.DS_Store
+.idea/
+.vscode/
+.claude/
+.tokensave/
+*.swp
+
+# Secrets
+.env
+.env.*

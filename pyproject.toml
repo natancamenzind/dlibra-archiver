@@ -1,0 +1,37 @@
+[project]
+name = "dlibra-archiver"
+version = "0.1.0"
+description = "Harvest, download, and extract text from dLibra digital libraries"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.1",
+    "httpx>=0.27",
+    "pyyaml>=6.0",
+    "oaipmh-scythe>=0.14",
+    "truststore>=0.10",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "reportlab>=4.0",
+    "pillow>=10.0",
+]
+
+[project.scripts]
+dlibra-archiver = "dlibra_archiver.cli:cli"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dlibra_archiver"]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: hits real network OAI-PMH/content endpoints, slower and non-deterministic",
+]
+addopts = "-m 'not integration'"

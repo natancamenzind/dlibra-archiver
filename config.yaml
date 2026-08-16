@@ -1,0 +1,12 @@
+# Destination under files/. Placeholders: press_title, year, month
+files_layout: "{press_title}/{year}/{month}"
+
+libraries:
+  dbc:
+    oai_endpoint: "https://www.dbc.wroc.pl/dlibra/oai-pmh-repository.xml"
+    content_template: "https://www.dbc.wroc.pl/Content/{id}/download/"
+    rate_limit_seconds: 1.5
+  mbc:
+    oai_endpoint: "https://mbc.cyfrowemazowsze.pl/dlibra/oai-pmh-repository.xml"
+    content_template: "https://mbc.cyfrowemazowsze.pl/Content/{id}/download/"
+    rate_limit_seconds: 1.5

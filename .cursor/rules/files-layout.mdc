@@ -1,0 +1,22 @@
+---
+description: Downloaded files go under files/<press_title>/<year>/<month> unless files_layout overrides it
+alwaysApply: true
+---
+
+# Download file layout
+
+Default on-disk layout (relative to `files/`):
+
+```
+files/<press_title>/<year>/<month>/<filename>
+```
+
+Override only via top-level `files_layout` in `config.yaml`. Placeholders: `press_title`, `year`, `month`.
+
+## Derived fields (persist on `editions`)
+
+- `press_title`: first `;`-separated DC title, strip trailing issue suffixes (`. R.1790 Nr 11`, `, 1911`). Empty → `unknown`. Sanitize `/` and other path-unsafe characters.
+- `year`: first 4-digit year in `date`. Missing → `0000`.
+- `month`: from `YYYY-MM` / `YYYY-MM-DD`. Year-only dates (common on DBC) → `00`.
+
+Harvest writes these columns; download recomputes and updates them, then uses `files_layout` for the destination. Store the relative path in `files.path`. Do not use `files/<library>/<numeric_id>/` unless `files_layout` is explicitly set that way.
